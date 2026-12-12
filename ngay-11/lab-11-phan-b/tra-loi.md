@@ -50,3 +50,16 @@
 - Nhãn thời điểm khởi phát dựa một phần vào chẩn đoán/can thiệp của bác sĩ và mã ICD-9. Những hành động lâm sàng gần thời điểm đó có thể rò rỉ thông tin về nhãn vào đặc trưng, làm AUC phát triển cao hơn hiệu năng dự báo trước khi bác sĩ can thiệp.
 - Tính AUC theo từng giờ coi các giờ của cùng một lượt nhập viện như quan sát độc lập và lặp lại nhiều lần; bệnh nhân nằm viện lâu bị tính trọng số lớn hơn, còn tương quan trong cùng bệnh nhân làm sai số chuẩn quá nhỏ.
 - Tỷ lệ cảnh báo tăng `43%` trong khi số bệnh nhân giảm `35%` sẽ hiện thành đổi tỷ lệ cảnh báo theo thời gian; có thể theo dõi chuỗi này bằng CUSUM để phát hiện thay đổi kéo dài. Đây là tín hiệu về tải cảnh báo, tự nó chưa chứng minh mô hình hỏng nếu chưa có nhãn kết quả.
+
+## 7 · Thực hành Epic và COVID-19 (không tính điểm)
+
+- Tuần `−21`: `953/10.159 = 9,38%`; tuần `+21`: `1.363/6.634 = 20,55%`. Chênh lệch `+11,16` điểm phần trăm; KTC 95% Wald cho chênh lệch là `[10,04; 12,29]` điểm phần trăm, không chứa 0.
+- Gộp sáu tuần đầu làm nền (`p₀ = 0,0899`), tính `z = (p_t − p₀)/sqrt(p₀(1−p₀)/n_t)` rồi CUSUM một phía `S_t = max(0, S_(t−1) + z_t − 0,5)`, ngưỡng `h = 5`: báo động đầu tiên ở tuần `+7` (CUSUM ≈ `5,79`). Việc Michigan dừng cảnh báo vào tháng 4/2020 cho thấy tín hiệu tải cảnh báo cần được nối với hành động vận hành.
+- Đếm bệnh-nhân-ngày giả định độc lập dù nhiều ngày thuộc cùng người bệnh. Tương quan dương trong cùng bệnh nhân làm sai số chuẩn thực lớn hơn sai số chuẩn tính như độc lập; do đó p-value tính ngây thơ nhỏ hơn p-value phù hợp với cụm bệnh nhân.
+- Tỷ lệ cảnh báo là chỉ số tải vận hành. Nó sẽ báo thay đổi khi số cảnh báo tăng dù lượng bệnh nhân giảm, nhưng không đủ để kết luận mô hình hỏng nếu thiếu nhãn kết quả.
+
+## 8 · Suy luận về ngưỡng 4/5 (không tính điểm)
+
+- Quy tắc 4/5 là ngưỡng sàng lọc, không phải phép kiểm định ý nghĩa thống kê. KTC 95% của DI cho thấy ở T1 và T5 còn chứa `0,80`, nên điểm DI đơn lẻ chưa đủ để kết luận đạt hay vi phạm; cần xem cỡ mẫu, khoảng tin cậy và tác động thực tế.
+- Kể cả theo giả định bài tập khi Uniform Guidelines bị hủy, rủi ro disparate impact theo Title VII vẫn còn; NYC Local Law 144 và EU AI Act cũng đặt nghĩa vụ riêng. Bỏ phép đo DI sẽ làm CaseCo mất khả năng phát hiện bất lợi và chứng minh việc giám sát.
+- Đề xuất cho Ủy ban: “Giữ `DI = 0,80` làm ngưỡng sàng lọc nội bộ, bắt buộc xem KTC 95%, cỡ mẫu và mức tác động theo nhóm, rồi để Pháp chế rà lại theo luật tại từng thị trường trước khi chốt quyết định.”
