@@ -11,7 +11,7 @@
 
 ## 2 · Conformal
 
-- q̂: `0.6767`.
+- q̂: `0.6767` (làm tròn 3 chữ số: `0.677`).
 - Tháng độ phủ thấp nhất và độ phủ: T4, `0.741`.
 - Nhóm giới có độ phủ thấp hơn ngay cả ở T1: Nữ, `0.848` so với nam `0.911`.
 - Vì sao bảo đảm 90% không còn đúng ở tháng đó: Bảo đảm cần dữ liệu mới hoán đổi được với T1; đổi sang đề B làm phân phối/quan hệ điểm–nhãn thay đổi, nên độ phủ T4 giảm dưới `0.90`. Bảo đảm chung cũng không đảm bảo độ phủ riêng cho từng giới.
